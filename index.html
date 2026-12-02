@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETI – Espacio Terapéutico Integral | Atención Interdisciplinaria en San Juan</title>
+  <meta name="description" content="Espacio Terapéutico Integral (ETI) en San Juan. Atención interdisciplinaria para niños, adolescentes y adultos: Psicología, Fonoaudiología, Terapia Ocupacional, Psicopedagogía, Psicomotricidad y Talleres. Turnos con Lic. Marisa Quiroga." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sand: #FAF8F5;
+      --bg-cream: #F3EFEA;
+      --surface-white: #FFFFFF;
+      --navy: #1B3B6F;
+      --navy-dark: #12284C;
+      --text-main: #1F2937;
+      --text-muted: #526071;
+      --border-soft: #E5DFD6;
+      
+      /* Colores institucionales ETI */
+      --eti-purple: #8B2682;
+      --eti-orange: #F26522;
+      --eti-yellow: #F7B519;
+      --eti-blue: #1D8FE1;
+      --eti-green: #2E8B57;
+      
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 12px 32px -8px rgba(27, 59, 111, 0.08);
+      --shadow-card: 0 4px 20px -2px rgba(31, 41, 55, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Lora', Georgia, serif;
+      color: var(--navy-dark);
+      line-height: 1.22;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header Sticky Minimalista */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 48px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.22s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(27, 59, 111, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background-color: #1F8A55;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(31, 138, 85, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #187245;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--surface-white);
+      color: var(--navy);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background-color: var(--bg-cream);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .dots-row {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .dots-row span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .micro-trust {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-photo-frame {
+      background: var(--surface-white);
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-soft);
+      max-width: 295px;
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--navy-dark);
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+    }
+
+    .floating-card span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* Puente de Empatía */
+    .empathy-section {
+      background-color: var(--surface-white);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 72px 0;
+    }
+
+    .empathy-box {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--eti-purple);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .empathy-box h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-bottom: 20px;
+    }
+
+    .empathy-box p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Especialidades */
+    .section-pad {
+      padding: 84px 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin: 0 auto 52px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+    }
+
+    .service-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .service-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    .service-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Sobre la Lic. Marisa Quiroga y el Equipo */
+    .about-section {
+      background-color: var(--bg-cream);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 84px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-photo-card {
+      background: var(--surface-white);
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-photo-card img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .about-caption {
+      padding: 14px 6px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .about-caption strong {
+      color: var(--navy-dark);
+      font-size: 1rem;
+    }
+
+    .about-caption span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .about-content h2 {
+      font-size: clamp(1.75rem, 2.9vw, 2.35rem);
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .credentials-list {
+      list-style: none;
+      margin: 22px 0 28px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .credentials-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(27, 59, 111, 0.1);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Galería Real de Talleres y Encuentros */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-item {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .col-span-6 { grid-column: span 6; }
+    .col-span-4 { grid-column: span 4; }
+
+    .gallery-img-wrap {
+      width: 100%;
+      height: 270px;
+      overflow: hidden;
+      background: var(--bg-cream);
+    }
+
+    .col-span-6 .gallery-img-wrap {
+      height: 320px;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover .gallery-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .gallery-meta {
+      padding: 18px 20px;
+    }
+
+    .gallery-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--eti-purple);
+      margin-bottom: 6px;
+    }
+
+    .gallery-meta h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .gallery-meta p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Proceso en 3 pasos */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Reserva y Contacto Directo */
+    .booking-section {
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 84px 0;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .booking-form-card {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .form-control:focus {
+      outline: 2px solid rgba(27, 59, 111, 0.25);
+      border-color: var(--navy);
+    }
+
+    .location-card {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+    }
+
+    .contact-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .contact-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--navy-dark);
+      margin-bottom: 3px;
+    }
+
+    .contact-item span, .contact-item a {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .flyer-preview {
+      margin-top: 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #FFF;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .flyer-preview img {
+      width: 74px;
+      height: 104px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+
+    summary {
+      font-weight: 600;
+      color: var(--navy-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--navy-dark);
+      color: #E5E7EB;
+      padding: 56px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand img {
+      height: 46px;
+      background: #FFFFFF;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .footer-note {
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      margin-top: 24px;
+      line-height: 1.55;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 900px;
+      width: 100%;
+      background: var(--surface-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background: #111827;
+    }
+
+    .lightbox-caption {
+      padding: 18px 24px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--navy-dark);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .booking-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid, .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .col-span-6, .col-span-4 {
+        grid-column: span 6;
+      }
+      .nav-links {
+        display: none;
+      }
+      .floating-card {
+        position: static;
+        margin-top: 14px;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .col-span-6, .col-span-4 {
+        grid-column: span 12;
+      }
+      .hero-photo-frame img {
+        height: 310px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegación -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <img src="img/logo-eti.png" alt="Logo ETI Espacio Terapéutico Integral">
+        <div class="brand-text">
+          <span class="brand-title">ETI</span>
+          <span class="brand-sub">Espacio Terapéutico Integral</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#equipo">Lic. Marisa Quiroga</a>
+        <a href="#talleres">Talleres en Acción</a>
+        <a href="#como-empezar">Cómo Empezar</a>
+        <a href="#faq">Preguntas Frecuentes</a>
+      </nav>
+
+      <a href="#turnos" class="btn btn-primary">Agendar Turno</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-pill">
+          <span class="dots-row" aria-hidden="true">
+            <span style="background: var(--eti-purple);"></span>
+            <span style="background: var(--eti-orange);"></span>
+            <span style="background: var(--eti-yellow);"></span>
+            <span style="background: var(--eti-blue);"></span>
+          </span>
+          Niños, adolescentes y adultos · San Juan
+        </div>
+
+        <h1>Un espacio terapéutico cálido e integral para acompañar cada etapa de la vida</h1>
+
+        <p class="lead">
+          En <strong>ETI – Espacio Terapéutico Integral</strong> trabajamos de manera interdisciplinaria en Psicología, Fonoaudiología, Terapia Ocupacional, Psicopedagogía, Psicomotricidad y Talleres, brindando contención cercana y herramientas reales para cada persona y su familia.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/5492645108502?text=Hola%20Lic.%20Marisa%20Quiroga,%20me%20gustar%C3%ADa%20consultar%20por%20un%20turno%20en%20ETI." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            WhatsApp Lic. Marisa Quiroga · 264 510-8502
+          </a>
+          <a href="#especialidades" class="btn btn-outline">Ver especialidades</a>
+        </div>
+
+        <p class="micro-trust">
+          <span>📍 25 de Mayo 192 oeste, San Juan · Atención personalizada y coordinación directa</span>
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo-frame">
+          <img src="img/lic-marisa-quiroga-taller.png" alt="Lic. Marisa Quiroga junto a adolescentes en taller de ETI Espacio Terapéutico Integral">
+        </div>
+        <div class="floating-card">
+          <strong>Abordaje Interdisciplinario</strong>
+          <span>Equipo coordinado en consultorio y talleres socioemocionales para niños, jóvenes y adultos.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Puente de Empatía -->
+  <section class="empathy-section">
+    <div class="container empathy-box">
+      <span class="section-eyebrow">Acompañamiento humano</span>
+      <h2>Pedir orientación a tiempo transforma la forma en que transitamos los desafíos</h2>
+      <p>
+        Ya sea que busques acompañamiento emocional para vos, apoyo en el desarrollo o aprendizaje de tu hijo, o un espacio grupal donde fortalecer habilidades sociales y proyecto de vida, no tenés que resolverlo en soledad.
+      </p>
+      <p>
+        En ETI miramos a cada persona en su totalidad, articulando distintas disciplinas para construir procesos respetuosos, claros y adaptados a cada historia.
+      </p>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <section id="especialidades" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Nuestras áreas de atención</span>
+        <h2>Especialidades y talleres integrados en un mismo lugar</h2>
+        <p>Atención clínica individual y grupal para niños, adolescentes y adultos con comunicación fluida entre profesionales.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="background-color: var(--eti-purple);">Ps</div>
+            <h3>Psicología</h3>
+            <p>Acompañamiento terapéutico para niños, adolescentes y adultos. Abordaje de ansiedad, regulación emocional, vínculos, autoestima y crisis vitales en un espacio confidencial y de escucha activa.</p>
+          </div>
+          <button type="button" class="service-link" onclick="seleccionarEspecialidad('Psicología')">Consultar por Psicología →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="background-color: var(--eti-orange);">Fo</div>
+            <h3>Fonoaudiología</h3>
+            <p>Evaluación e intervención en comunicación, lenguaje oral y escrito, habla, voz y deglución, promoviendo una expresión clara y segura en todas las etapas del desarrollo.</p>
+          </div>
+          <button type="button" class="service-link" onclick="seleccionarEspecialidad('Fonoaudiología')">Consultar por Fonoaudiología →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="background-color: var(--eti-blue);">TO</div>
+            <h3>Terapia Ocupacional</h3>
+            <p>Promoción de la autonomía en las actividades de la vida diaria, integración sensorial, habilidades motoras finas y participación activa en el hogar, la escuela y el trabajo.</p>
+          </div>
+          <button type="button" class="service-link" onclick="seleccionarEspecialidad('Terapia Ocupacional')">Consultar por Terapia Ocupacional →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="background-color: var(--eti-purple);">Pp</div>
+            <h3>Psicopedagogía</h3>
+            <p>Acompañamiento en los procesos de aprendizaje, detección de dificultades escolares, estrategias de estudio y orientación a familias e instituciones educativas.</p>
+          </div>
+          <button type="button" class="service-link" onclick="seleccionarEspecialidad('Psicopedagogía')">Consultar por Psicopedagogía →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="background-color: var(--eti-yellow); color: #1F2937;">Pm</div>
+            <h3>Psicomotricidad</h3>
+            <p>Abordaje integral del cuerpo, el movimiento, la coordinación y la expresividad motriz como pilares fundamentales del desarrollo cognitivo y afectivo.</p>
+          </div>
+          <button type="button" class="service-link" onclick="seleccionarEspecialidad('Psicomotricidad')">Consultar por Psicomotricidad →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon" style="background-color: var(--eti-green);">Ta</div>
+            <h3>Talleres</h3>
+            <p>Encuentros grupales de proyecto de vida, habilidades socioemocionales, creatividad y orientación para adolescentes, familias y comunidad educativa.</p>
+          </div>
+          <button type="button" class="service-link" onclick="seleccionarEspecialidad('Talleres')">Consultar por Talleres →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre la Lic. Marisa Quiroga y el Equipo -->
+  <section id="equipo" class="about-section">
+    <div class="container about-grid">
+      <div class="about-photo-card">
+        <img src="img/lic-marisa-quiroga-taller.png" alt="Lic. Marisa Quiroga en ETI Espacio Terapéutico Integral">
+        <div class="about-caption">
+          <div>
+            <strong>Lic. Marisa Quiroga</strong>
+            <span>Atención Clínica y Coordinación de Talleres · ETI</span>
+          </div>
+          <a href="https://wa.me/5492645108502?text=Hola%20Lic.%20Marisa%20Quiroga,%20quisiera%20hacer%20una%20consulta%20en%20ETI." target="_blank" rel="noopener" class="btn btn-whatsapp" style="padding: 9px 16px; font-size: 0.84rem;">
+            264 510-8502
+          </a>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-eyebrow">Cercanía y compromiso profesional</span>
+        <h2>Un equipo pensado para escuchar, orientar y trabajar en red</h2>
+        <p>
+          Al frente de la atención clínica y los espacios grupales, la <strong>Lic. Marisa Quiroga</strong> junto al equipo interdisciplinario de ETI impulsan un modelo de trabajo basado en la calidez humana, la ética profesional y el vínculo cercano con cada consultante y su entorno familiar.
+        </p>
+        <p>
+          Además del trabajo en consultorio en <strong>25 de Mayo 192 oeste</strong>, desarrollamos talleres participativos con jóvenes y familias para fortalecer la autoestima, la comunicación y la construcción de proyectos personales.
+        </p>
+
+        <ul class="credentials-list">
+          <li><span class="check-dot">✓</span> Atención clínica personalizada para niños, adolescentes y adultos</li>
+          <li><span class="check-dot">✓</span> Trabajo articulado entre Psicología, Fonoaudiología, TO, Psicopedagogía y Psicomotricidad</li>
+          <li><span class="check-dot">✓</span> Contacto directo por WhatsApp con la Lic. Marisa Quiroga (264 510-8502)</li>
+        </ul>
+
+        <a href="#turnos" class="btn btn-primary">Solicitar primera entrevista</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería de Talleres y Encuentros Reales -->
+  <section id="talleres" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Nuestro trabajo en comunidad</span>
+        <h2>Talleres y encuentros en acción</h2>
+        <p>Registros reales de nuestras dinámicas grupales de proyecto de vida, expresión creativa y encuentros junto a jóvenes y familias. Hacé clic en cualquier imagen para ampliarla.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-item col-span-6" onclick="abrirLightbox('img/taller-adolescentes-grupo.png', 'Taller de Proyecto de Vida con Adolescentes', 'Dinámicas participativas de reflexión, expresión escrita y construcción de metas personales en grupo.')">
+          <div class="gallery-img-wrap">
+            <img src="img/taller-adolescentes-grupo.png" alt="Jóvenes trabajando en taller de proyecto de vida">
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-tag">Adolescentes · Proyecto de Vida</span>
+            <h3>Construyendo metas y recursos personales</h3>
+            <p>Espacios grupales donde los jóvenes exploran sus intereses, fortalezas y proyecciones futuras acompañados profesionalmente.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item col-span-6" onclick="abrirLightbox('img/encuentro-familias-comunidad.png', 'Encuentro Comunitario con Familias', 'Jornadas abiertas de intercambio, psicoeducación y acompañamiento para familias en San Juan.')">
+          <div class="gallery-img-wrap">
+            <img src="img/encuentro-familias-comunidad.png" alt="Encuentro grupal con familias y equipo ETI">
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-tag">Familias · Comunidad</span>
+            <h3>Jornadas de encuentro y orientación familiar</h3>
+            <p>El acompañamiento a las familias es clave para sostener cada proceso terapéutico y educativo de manera integral.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item col-span-4" onclick="abrirLightbox('img/taller-proyecto-vida-1.png', 'Producción Creativa en Taller', 'Actividad lúdica y expresiva para poner en palabras emociones y objetivos.')">
+          <div class="gallery-img-wrap">
+            <img src="img/taller-proyecto-vida-1.png" alt="Actividad creativa en mesa durante taller ETI">
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-tag">Expresión y Vínculos</span>
+            <h3>Herramientas lúdicas y creativas</h3>
+            <p>Materiales dinámicos que facilitan el diálogo y la participación activa de cada integrante.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item col-span-4" onclick="abrirLightbox('img/taller-trabajo-mesa.png', 'Trabajo en Equipo entre Pares', 'Fortalecimiento de habilidades sociales, escucha y empatía grupal.')">
+          <div class="gallery-img-wrap">
+            <img src="img/taller-trabajo-mesa.png" alt="Grupo de estudiantes dialogando en taller">
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-tag">Habilidades Socioemocionales</span>
+            <h3>Escucha activa y pares</h3>
+            <p>Un entorno seguro para compartir experiencias y desarrollar confianza en el vínculo con otros.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item col-span-4" onclick="abrirLightbox('img/lic-marisa-quiroga-taller.png', 'Coordinación en Territorio', 'Acompañamiento directo de la Lic. Marisa Quiroga en talleres grupales.')">
+          <div class="gallery-img-wrap">
+            <img src="img/lic-marisa-quiroga-taller.png" alt="Lic. Marisa Quiroga coordinando taller grupal">
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-tag">Coordinación Profesional</span>
+            <h3>Presencia cercana en cada actividad</h3>
+            <p>Intervenciones diseñadas a medida de cada grupo etario y necesidad institucional.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo Empezar -->
+  <section id="como-empezar" class="section-pad" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Proceso simple y claro</span>
+        <h2>Cómo comenzar tu proceso en 3 pasos</h2>
+        <p>Sin trámites complejos ni demoras innecesarias: te orientamos desde el primer mensaje.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Nos escribís por WhatsApp</h3>
+          <p>Elegís la especialidad o nos contás brevemente para quién es la consulta (niño, adolescente o adulto) y qué disponibilidad horaria tenés.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Coordinamos la primera entrevista</h3>
+          <p>La Lic. Marisa Quiroga o nuestro equipo de coordinación te asignan el turno adecuado y te brindan toda la información previa.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Iniciamos el acompañamiento</h3>
+          <p>Nos encontramos en <strong>25 de Mayo 192 oeste</strong> para comenzar un proceso terapéutico cuidado, ético y a tu ritmo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Turnos y Ubicación -->
+  <section id="turnos" class="booking-section">
+    <div class="container booking-grid">
+      <div class="booking-form-card">
+        <span class="section-eyebrow">Turnos sin fricción</span>
+        <h2 style="font-size: 1.9rem; margin-bottom: 10px;">Armá tu consulta por WhatsApp</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px;">
+          Completá estos datos breves y abrimos el chat directamente con el mensaje listo para enviar.
+        </p>
+
+        <form id="whatsappForm" onsubmit="enviarWhatsApp(event)">
+          <div class="form-group">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" class="form-control" placeholder="Ej. Ana Gómez" required>
+          </div>
+
+          <div class="form-group">
+            <label for="especialidad">Área de interés</label>
+            <select id="especialidad" class="form-control">
+              <option value="Psicología">Psicología</option>
+              <option value="Fonoaudiología">Fonoaudiología</option>
+              <option value="Terapia Ocupacional">Terapia Ocupacional</option>
+              <option value="Psicopedagogía">Psicopedagogía</option>
+              <option value="Psicomotricidad">Psicomotricidad</option>
+              <option value="Talleres">Talleres</option>
+              <option value="Orientación general">No estoy seguro/a · Necesito orientación</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="destinatario">¿Para quién es la consulta?</label>
+            <select id="destinatario" class="form-control">
+              <option value="Adulto">Para mí (Adulto)</option>
+              <option value="Niño/a">Para un niño o niña</option>
+              <option value="Adolescente">Para un adolescente</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="linea">Línea de contacto</label>
+            <select id="linea" class="form-control">
+              <option value="5492645108502">Lic. Marisa Quiroga – 264 510-8502 (Recomendado)</option>
+              <option value="5492644702780">Turnos / Coordinación ETI – 264 470-2780</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp" style="width: 100%; padding: 15px;">
+            Enviar consulta por WhatsApp →
+          </button>
+        </form>
+      </div>
+
+      <div class="location-card">
+        <span class="section-eyebrow">Dónde encontrarnos</span>
+        <h3 style="font-size: 1.55rem; margin-bottom: 14px;">Consultorios ETI San Juan</h3>
+
+        <div class="contact-item">
+          <strong>Dirección</strong>
+          <span>25 de Mayo 192 oeste, Ciudad de San Juan</span>
+        </div>
+
+        <div class="contact-item">
+          <strong>Lic. Marisa Quiroga (WhatsApp Directo)</strong>
+          <a href="https://wa.me/5492645108502" target="_blank" rel="noopener" style="color: #1F8A55; font-weight: 600;">264 510-8502</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Línea Alternativa de Turnos ETI</strong>
+          <a href="https://wa.me/5492644702780" target="_blank" rel="noopener" style="color: var(--navy); font-weight: 600;">264 470-2780</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Instagram Oficial</strong>
+          <a href="https://www.instagram.com/eti_espacio/" target="_blank" rel="noopener">@eti_espacio</a>
+        </div>
+
+        <div class="flyer-preview">
+          <img src="img/flyer-eti.png" alt="Flyer informativo ETI Espacio Terapéutico Integral">
+          <div>
+            <strong style="font-size: 0.9rem; color: var(--navy-dark); display: block; margin-bottom: 3px;">Atención Integral</strong>
+            <span style="font-size: 0.82rem; color: var(--text-muted); display: block;">Niños, adolescentes y adultos. Consultá por disponibilidad horaria y modalidad.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes -->
+  <section id="faq" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Información útil</span>
+        <h2>Preguntas frecuentes</h2>
+        <p>Respuestas claras para acompañarte antes de tu primera consulta.</p>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>¿Cómo sé qué especialidad necesita mi hijo o necesito yo?</summary>
+          <p>No hace falta tener un diagnóstico previo para escribirnos. Podés comunicarte directamente con la Lic. Marisa Quiroga al 264 510-8502 para realizar una primera entrevista de orientación y definir qué disciplina o abordaje interdisciplinario es el más adecuado.</p>
+        </details>
+
+        <details>
+          <summary>¿Atienden a todas las edades?</summary>
+          <p>Sí. En ETI contamos con espacios y profesionales preparados para acompañar a niños, adolescentes y adultos, tanto en sesiones individuales como en talleres grupales.</p>
+        </details>
+
+        <details>
+          <summary>¿Cómo se solicitan los turnos?</summary>
+          <p>Todos los turnos se gestionan de manera ágil y personalizada por WhatsApp a través de la línea de la Lic. Marisa Quiroga (264 510-8502) o al 264 470-2780.</p>
+        </details>
+
+        <details>
+          <summary>¿Trabajan en coordinación con escuelas y familias?</summary>
+          <p>Sí. Creemos en el trabajo en red: mantenemos comunicación con las familias e instituciones educativas (siempre con el consentimiento correspondiente) para acompañar de forma coherente el desarrollo y el aprendizaje.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="img/logo-eti.png" alt="Logo ETI">
+            <div>
+              <strong style="color: #FFFFFF; display: block;">ETI – Espacio Terapéutico Integral</strong>
+              <span style="font-size: 0.82rem; color: #CBD5E1;">San Juan, Argentina</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; color: #CBD5E1; max-width: 40ch;">
+            Psicología, Fonoaudiología, Terapia Ocupacional, Psicopedagogía, Psicomotricidad y Talleres para niños, adolescentes y adultos.
+          </p>
+        </div>
+
+        <div>
+          <strong style="color: #FFFFFF; display: block; margin-bottom: 12px;">Secciones</strong>
+          <ul style="list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: #CBD5E1;">
+            <li><a href="#especialidades">Especialidades</a></li>
+            <li><a href="#equipo">Lic. Marisa Quiroga</a></li>
+            <li><a href="#talleres">Talleres en Acción</a></li>
+            <li><a href="#turnos">Solicitar Turno</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="color: #FFFFFF; display: block; margin-bottom: 12px;">Contacto Directo</strong>
+          <ul style="list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: #CBD5E1;">
+            <li>📍 25 de Mayo 192 oeste, San Juan</li>
+            <li>📱 Lic. Marisa Quiroga: 264 510-8502</li>
+            <li>📱 Turnos ETI: 264 470-2780</li>
+            <li>📷 Instagram: @eti_espacio</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        <strong>Aviso importante:</strong> Este sitio web tiene fines informativos y de coordinación de turnos programados; no constituye un servicio de atención de urgencias o emergencias en salud mental. Ante una situación de crisis inmediata en Argentina, comunicate gratuitamente al <strong>135</strong> (CABA y GBA) o al <strong>(011) 5275-1135</strong> desde todo el país, o acudí al hospital público o guardia médica más cercana.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="cerrarLightbox(event)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" onclick="cerrarLightboxDirecto()" aria-label="Cerrar imagen">×</button>
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle" style="font-size: 1.2rem; margin-bottom: 4px;"></h3>
+        <p id="lightboxDesc" style="font-size: 0.92rem; color: var(--text-muted);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function seleccionarEspecialidad(area) {
+      const select = document.getElementById('especialidad');
+      select.value = area;
+      document.getElementById('turnos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function enviarWhatsApp(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const especialidad = document.getElementById('especialidad').value;
+      const destinatario = document.getElementById('destinatario').value;
+      const linea = document.getElementById('linea').value;
+
+      const saludo = linea === '5492645108502'
+        ? 'Hola Lic. Marisa Quiroga,'
+        : 'Hola equipo de ETI,';
+
+      const texto = `${saludo} soy ${nombre}. Quisiera consultar por un turno en ${especialidad} (${destinatario}) en Espacio Terapéutico Integral.`;
+      const url = `https://wa.me/${linea}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function abrirLightbox(src, title, desc) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxImg').alt = title;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function cerrarLightboxDirecto() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    function cerrarLightbox(e) {
+      if (e.target.id === 'lightbox') {
+        cerrarLightboxDirecto();
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') cerrarLightboxDirecto();
+    });
+  </script>
+</body>
+</html>
